@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Modify the Noto Color Emoji font to use GSUB rules for flags and keycaps."""
+"""Modify the Blobmoji font to use GSUB rules for flags and keycaps."""
 
 __author__ = "roozbeh@google.com (Roozbeh Pournader)"
 

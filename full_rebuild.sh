@@ -24,13 +24,13 @@ python gen_pngs.py
 # Validation
 python size_check.py
 rm -rf build/* build/.* && time make -j 48
-# Should take 2-3 minutes to create noto-emoji/NotoColorEmoji.ttf
+# Should take 2-3 minutes to create noto-emoji/Blobmoji.ttf
 
 mv *.ttf fonts/
 
 # make noflags CBDT font
-rm -f fonts/NotoColorEmoji-noflags.ttf
-python drop_flags.py fonts/NotoColorEmoji.ttf
+rm -f fonts/Blobmoji-noflags.ttf
+python drop_flags.py fonts/Blobmoji.ttf
 
 # Build the COLRv1 font (slow)
 
@@ -40,8 +40,8 @@ git diff colrv1/*.toml
 # Compile the fonts
 # Should take ~20 minutes
 (cd colrv1 && rm -rf build/ && time nanoemoji *.toml)
-cp colrv1/build/NotoColorEmoji.ttf fonts/Noto-COLRv1.ttf
-cp colrv1/build/NotoColorEmoji-noflags.ttf fonts/Noto-COLRv1-noflags.ttf
+cp colrv1/build/Blobmoji.ttf fonts/Blobmoji-COLRv1.ttf
+cp colrv1/build/Blobmoji-noflags.ttf fonts/Blobmoji-COLRv1-noflags.ttf
 
 # Post-process them
 python colrv1_postproc.py
@@ -50,15 +50,15 @@ python colrv1_postproc.py
 # Add support for new sequences per https://github.com/googlefonts/emojicompat#support-new-unicode-sequences
 
 pushd fonts
-cp NotoColorEmoji.ttf NotoColorEmoji-emojicompat.ttf
-cp Noto-COLRv1.ttf Noto-COLRv1-emojicompat.ttf
-emojicompat --op setup --font NotoColorEmoji-emojicompat.ttf
-emojicompat --op setup --font Noto-COLRv1-emojicompat.ttf
-emojicompat --op check --font NotoColorEmoji-emojicompat.ttf
-emojicompat --op check --font Noto-COLRv1-emojicompat.ttf
+cp Blobmoji.ttf Blobmoji-emojicompat.ttf
+cp Blobmoji-COLRv1.ttf Blobmoji-COLRv1-emojicompat.ttf
+emojicompat --op setup --font Blobmoji-emojicompat.ttf
+emojicompat --op setup --font Blobmoji-COLRv1-emojicompat.ttf
+emojicompat --op check --font Blobmoji-emojicompat.ttf
+emojicompat --op check --font Blobmoji-COLRv1-emojicompat.ttf
 popd
 
 hb-subset --unicodes-file=flags-only-unicodes.txt \
-   --output-file=fonts/NotoColorEmoji-flagsonly.ttf \
-   fonts/NotoColorEmoji.ttf
+   --output-file=fonts/Blobmoji-flagsonly.ttf \
+   fonts/Blobmoji.ttf
 python update_flag_name.py

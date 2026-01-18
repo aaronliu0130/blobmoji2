@@ -15,15 +15,15 @@ NAME_ID_POSTSCRIPT_NAME = 6
 
 
 _NAME_VALUES = [
-    (NAME_ID_FAMILY, "Noto Color Emoji Flags"),
-    (NAME_ID_UNIQUE_ID, "Noto Color Emoji Flags"),
-    (NAME_ID_FULLNAME, "Noto Color Emoji Flags"),
-    (NAME_ID_POSTSCRIPT_NAME, "NotoColorEmojiFlags"),
+    (NAME_ID_FAMILY, "Blobmoji Flags"),
+    (NAME_ID_UNIQUE_ID, "Blobmoji Flags"),
+    (NAME_ID_FULLNAME, "Blobmoji Flags"),
+    (NAME_ID_POSTSCRIPT_NAME, "BlobmojiFlags"),
 ]
 
 
 def main(argv):
-    font_file = "fonts/NotoColorEmoji-flagsonly.ttf"
+    font_file = "fonts/Blobmoji-flagsonly.ttf"
     font = ttLib.TTFont(font_file)
     name_table = font["name"]
     for (name_id, value) in _NAME_VALUES:

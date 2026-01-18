@@ -21,10 +21,10 @@ import re
 from colrv1_add_soft_light_to_flags import add_soft_light_to_flags
 
 
-_CBDT_FILE = Path("fonts/NotoColorEmoji.ttf")
+_CBDT_FILE = Path("fonts/Blobmoji.ttf")
 _COLR_FILES = {
-    Path("fonts/Noto-COLRv1-noflags.ttf"),
-    Path("fonts/Noto-COLRv1.ttf"),
+    Path("fonts/Blobmoji-COLRv1-noflags.ttf"),
+    Path("fonts/Blobmoji-COLRv1.ttf"),
 }
 
 
@@ -170,7 +170,7 @@ def _add_vertical_layout_tables(cbdt_font, colr_font):
     # emoji font is monospaced -- except for an odd uni0000 (NULL) glyph which happens
     # to have height=0; but colrv1 font doesn't have that anyway, so I just skip it
     cbdt_heights = set(h for h, _ in cbdt_font["vmtx"].metrics.values() if h != 0)
-    assert len(cbdt_heights) == 1, "NotoColorEmoji CBDT font should be monospaced!"
+    assert len(cbdt_heights) == 1, "Blobmoji CBDT font should be monospaced!"
     height = round(cbdt_heights.pop() * upem_scale)
     vmtx = colr_font["vmtx"] = ttLib.newTable("vmtx")
     vmtx.metrics = {}
@@ -285,7 +285,7 @@ def _add_fallback_subs_for_unknown_flags(colr_font):
 
 
 def _set_no_font_embedding_restrictions(colr_font):
-    # The CBDT/CBLC NotoColorEmoji has OS/2.fsType = 0 (i.e. no embedding restrictions)
+    # The CBDT/CBLC Blobmoji has OS/2.fsType = 0 (i.e. no embedding restrictions)
     # so the COLRv1 variant must also have no such restrictions.
     # https://github.com/notofonts/noto-fonts/issues/2408
     # https://github.com/google/fonts/issues/5729

@@ -16,10 +16,10 @@ def name(font, name_id):
 
 
 def main():
-    colr_font_files = sorted(p for p in (Path(__file__).parent / "fonts").iterdir() if p.name.startswith("Noto-COLRv1"))
+    colr_font_files = sorted(p for p in (Path(__file__).parent / "fonts").iterdir() if p.name.startswith("Blobmoji-COLRv1"))
 
     for colr_font_file in colr_font_files:
-        cbdt_font_file = colr_font_file.with_stem(colr_font_file.stem.replace("Noto-COLRv1", "NotoColorEmoji"))
+        cbdt_font_file = colr_font_file.with_stem(colr_font_file.stem.replace("Blobmoji-COLRv1", "Blobmoji"))
 
         colr_font = ttLib.TTFont(colr_font_file)
         cbdt_font = ttLib.TTFont(cbdt_font_file)

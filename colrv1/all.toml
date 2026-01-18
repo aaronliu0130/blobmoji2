@@ -1,6 +1,6 @@
 
-family = "Noto Color Emoji"
-output_file = "NotoColorEmoji.ttf"
+family = "Blobmoji"
+output_file = "Blobmoji.ttf"
 color_format = "glyf_colr_1"
 clipbox_quantization = 32
 

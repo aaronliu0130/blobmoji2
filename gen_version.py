@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Generate version string for NotoColorEmoji.
+"""Generate version string for Blobmoji.
 
 This parses the color emoji template file and updates the lines
 containing version string info, writing a new file.

@@ -62,8 +62,8 @@ def test_has_emojicompat():
 
     ec_fonts = set(fonts_dir.rglob("*-emojicompat.ttf"))
     assert {f.name for f in ec_fonts} == {
-        "Noto-COLRv1-emojicompat.ttf",
-        "NotoColorEmoji-emojicompat.ttf",
+        "Blobmoji-COLRv1-emojicompat.ttf",
+        "Blobmoji-emojicompat.ttf",
     }
 
     for font_file in ec_fonts:
@@ -86,13 +86,13 @@ def name(font, name_id):
 def test_flagsonly_name():
     fonts_dir = Path("fonts")
     assert fonts_dir.is_dir()
-    font_file = fonts_dir / "NotoColorEmoji-flagsonly.ttf"
+    font_file = fonts_dir / "Blobmoji-flagsonly.ttf"
     font = ttLib.TTFont(font_file)
     assert [
-        "Noto Color Emoji Flags",
-        "Noto Color Emoji Flags",
-        "Noto Color Emoji Flags",
-        "NotoColorEmojiFlags",
+        "Blobmoji Flags",
+        "Blobmoji Flags",
+        "Blobmoji Flags",
+        "BlobmojiFlags",
     ] == [
         name(font, NAME_ID_FAMILY),
         name(font, NAME_ID_FULLNAME),

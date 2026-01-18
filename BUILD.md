@@ -13,7 +13,7 @@ Typically build the CBDT then the COLRv1 as COLRv1 copies some information from 
 
 ## Update version
 
-Edit `NotoColorEmoji.tmpl.ttx.tmpl`
+Edit `Blobmoji.tmpl.ttx.tmpl`
 *   In `<head>` find `fontRevision`.
     *   It should be of the form 2.xxx
     *   Increment xxx by 1

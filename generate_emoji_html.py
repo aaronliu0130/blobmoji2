@@ -522,7 +522,7 @@ def write_html_page(
   if font:
     FONT_FACE_STYLE = """
     <style>@font-face {
-      font-family: "Emoji"; src: local("Noto Color Emoji"), url("%s");
+      font-family: "Emoji"; src: local("Blobmoji"), url("%s");
     }</style>""" % font
     N_STYLE += '      span.efont { font-family: "Emoji"; font-size:32pt }\n'
   else:

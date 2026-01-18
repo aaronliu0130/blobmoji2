@@ -12,13 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Generate config files for Noto-COLRv1
+# Generate config files for Blobmoji-COLRv1
 
 from nanoemoji.util import rel
 from pathlib import Path
 
 
-_NOTO_FAMILY_NAME = "Noto Color Emoji"
+_NOTO_FAMILY_NAME = "Blobmoji"
 _NOTO_SVG_DIR = Path("svg")
 _REGIONAL_INDICATORS = {
     Path(_NOTO_SVG_DIR / f"emoji_u{i:x}.svg") for i in range(0x1F1E6, 0x1F1FF + 1)
@@ -74,7 +74,7 @@ def _write_all_noto_configs():
         raise ValueError(f"Flags *and* regular have {dups}")
 
     svgs = regular + flags
-    _write_config("all", "NotoColorEmoji.ttf", svgs)
+    _write_config("all", "Blobmoji.ttf", svgs)
 
 
 def _write_noto_noflag_configs():
@@ -87,7 +87,7 @@ def _write_noto_noflag_configs():
         tuple(p for p in _NOTO_SVG_DIR.glob("*.svg") if p not in _REGIONAL_INDICATORS)
         + _NOTO_SUBDIVISION_FLAGS
     )
-    _write_config("noflags", "NotoColorEmoji-noflags.ttf", svgs)
+    _write_config("noflags", "Blobmoji-noflags.ttf", svgs)
 
 
 def main():

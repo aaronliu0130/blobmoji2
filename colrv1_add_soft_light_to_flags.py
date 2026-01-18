@@ -1,4 +1,4 @@
-"""Utility to add soft-light effect to NotoColorEmoji-COLRv1 region flags."""
+"""Utility to add soft-light effect to Blobmoji-COLRv1 region flags."""
 import sys
 import subprocess
 from fontTools import ttLib
